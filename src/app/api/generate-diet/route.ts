@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     try {
       dietText = await generateDietPlan(data);
     } catch (aiError: any) {
-      return NextResponse.json({ error: `AI Generation failed: ${aiError.message}. Make sure API keys are valid.` }, { status: 500 });
+      return NextResponse.json({ error: aiError.message }, { status: 503 });
     }
 
     // 3. Save Diet Plan to database linked to patient

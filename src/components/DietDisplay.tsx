@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, ArrowLeft, HeartPulse } from 'lucide-react';
+import { ArrowLeft, Printer, FileText } from 'lucide-react';
 
 interface DietDisplayProps {
   dietText: string;
@@ -9,57 +9,73 @@ interface DietDisplayProps {
 
 export default function DietDisplay({ dietText, onReset }: DietDisplayProps) {
   return (
-    <div className="bg-white rounded-3xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-500 border border-green-50">
+    <div className="max-w-4xl mx-auto animate-in fade-in duration-500">
       
-      {/* Header section */}
-      <div className="bg-gradient-to-r from-green-700 to-emerald-600 p-8 text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mr-8 -mt-8 w-40 h-40 bg-white opacity-10 rounded-full blur-3xl"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-3xl font-bold flex items-center gap-3">
-              <Sparkles className="text-yellow-300" /> AI Diet Generated
-            </h2>
-            <p className="text-green-100 mt-2 flex items-center gap-2">
-              <HeartPulse size={16} /> Tailored to the dosha profile
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 print:hidden">
+        <div className="flex items-center gap-3">
           <button 
             onClick={onReset}
-            className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-5 py-2.5 rounded-full backdrop-blur-md transition text-sm font-medium"
+            className="w-8 h-8 flex items-center justify-center rounded-md border border-neutral-200 hover:bg-neutral-50 text-neutral-600 transition-colors"
           >
-            <ArrowLeft size={16} /> New Patient
+            <ArrowLeft size={16} />
+          </button>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-neutral-900">Dietary Assessment</h2>
+            <p className="text-neutral-500 text-xs">Generated via AI Engine</p>
+          </div>
+        </div>
+        
+        <div className="flex gap-2">
+          <button 
+            onClick={() => window.print()}
+            className="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 text-gray-900 px-5 py-2 hover:text-black rounded-md font-medium text-sm transition-colors"
+          >
+            <Printer size={14} /> Print / PDF
           </button>
         </div>
       </div>
 
-      {/* Content Section */}
-      <div className="p-8 pb-12">
-        <div className="prose prose-green max-w-none text-gray-700">
-          {dietText.split('\n').map((line, i) => {
-            // Handle markdown-like formatting simply
-            if (line.startsWith('### ')) {
-              return <h3 key={i} className="text-xl font-bold text-green-800 mt-6 mb-3">{line.replace('### ', '')}</h3>
-            }
-            if (line.startsWith('## ')) {
-              return <h2 key={i} className="text-2xl font-bold text-green-900 mt-8 mb-4 border-b border-green-100 pb-2">{line.replace('## ', '')}</h2>
-            }
-            if (line.startsWith('# ')) {
-              return <h1 key={i} className="text-3xl font-extrabold text-green-900 mt-8 mb-4">{line.replace('# ', '')}</h1>
-            }
-            if (line.startsWith('- ') || line.startsWith('* ')) {
-              return (
-                <li key={i} className="ml-4 mb-2 flex items-start gap-2">
-                  <span className="text-green-500 mt-1">•</span>
-                  <span>{line.replace(/^[-*] /, '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</span>
-                </li>
-              );
-            }
-            if (line.trim() === '') return <div key={i} className="h-4"></div>;
-            
-            // Bold text handling
-            const formattedLine = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            return <p key={i} className="mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: formattedLine }}></p>
-          })}
+      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+        {/* Header section (just for printed or visual separator) */}
+        <div className="bg-neutral-50 border-b border-neutral-100 px-8 py-5 flex items-center gap-3 print:bg-white print:border-neutral-300">
+          <div className="w-8 h-8 bg-black rounded-md flex items-center justify-center print:border print:border-black print:bg-white print:text-black text-white">
+            <FileText size={16} />
+          </div>
+          <div>
+            <h3 className="font-semibold text-sm">Ayurvedic Protocol</h3>
+            <p className="text-xs text-neutral-500 font-mono mt-0.5">ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+          </div>
+        </div>
+
+        {/* Content Section */}
+        <div className="px-8 py-10">
+          <div className="prose prose-neutral max-w-none text-[15px] leading-relaxed">
+            {dietText.split('\n').map((line, i) => {
+              // Minimalist custom rendering instead of heavy prose plugin dependencies
+              if (line.startsWith('### ')) {
+                return <h3 key={i} className="text-lg font-semibold text-neutral-900 mt-8 mb-3 tracking-tight">{line.replace('### ', '')}</h3>
+              }
+              if (line.startsWith('## ')) {
+                return <h2 key={i} className="text-xl font-semibold text-neutral-900 mt-10 mb-4 pb-2 border-b border-neutral-100 tracking-tight">{line.replace('## ', '')}</h2>
+              }
+              if (line.startsWith('# ')) {
+                return <h1 key={i} className="text-2xl font-bold text-neutral-900 mt-2 mb-6 tracking-tight">{line.replace('# ', '')}</h1>
+              }
+              if (line.startsWith('- ') || line.startsWith('* ')) {
+                return (
+                  <div key={i} className="flex items-start gap-3 mb-2.5">
+                    <span className="text-neutral-300 mt-1.5">•</span>
+                    <span className="text-neutral-700" dangerouslySetInnerHTML={{ __html: line.replace(/^[-*] /, '').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-neutral-900">$1</strong>') }}></span>
+                  </div>
+                );
+              }
+              if (line.trim() === '') return <div key={i} className="h-4"></div>;
+              
+              // Bold text handling
+              const formattedLine = line.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-neutral-900">$1</strong>');
+              return <p key={i} className="mb-4 text-neutral-700" dangerouslySetInnerHTML={{ __html: formattedLine }}></p>
+            })}
+          </div>
         </div>
       </div>
     </div>

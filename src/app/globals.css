@@ -1,9 +1,17 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
 
 @layer base {
   body {
-    background-color: #f0fdf4; /* Light green background */
+    background-color: #ffffff;
+    color: #111827;
+    font-family: 'Inter', sans-serif;
   }
+}
+
+@media print {
+  @page { margin: 20mm; size: auto; }
+  body, html { background-color: white !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print\:hidden { display: none !important; }
 }
